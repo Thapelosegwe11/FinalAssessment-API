@@ -78,14 +78,30 @@ public class UserTests {
 
     }
 
-//    public void testUserRoleUpdate(){
-//
-//        AdminRequestBuilder.UserRoleUpdate()
-//                .then()
-//                .log().all()
-//                .assertThat()
-//                .statusCode(200)
-//                .body();
-//    }
+    @Test (dependsOnMethods = "testUserApproval")
+    public void testUserRoleUpdate(){
 
+        AdminRequestBuilder.UserRoleUpdate()
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200)
+                .body("success", equalTo(true))
+                .body("message", containsString("role updated successfully"))
+                .body("data.role", containsString("admin"));
+
+    }
+
+    @Test(dependsOnMethods = "testUserRoleUpdate")
+    public void testUserLoginAndAdminRole(){
+
+        UserRequestBuilder.userLoginRequest(email,password)
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200)
+                .body("success", equalTo(true))
+                .body("message", equalTo("Login successful"))
+                .body("data.user.role", equalTo("admin"));
+    }
 }
