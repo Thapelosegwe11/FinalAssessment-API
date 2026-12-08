@@ -2,6 +2,7 @@ package RequestBuilder;
 
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
+import org.testng.annotations.Test;
 import payloadsBuilder.UserPayload;
 
 import static commons.Routes.BASE_URL;
@@ -18,6 +19,7 @@ public class UserRequestBuilder {
         String Endpoint = "APIDEV/register";
 
         Response response = given()
+                    .log().all()
                     .baseUri(BASE_URL)
                     .basePath(Endpoint)
                     .contentType(ContentType.JSON)
@@ -38,6 +40,7 @@ public class UserRequestBuilder {
         String Endpoint = "APIDEV/login";
 
         Response response = given()
+                    .log().all()
                     .baseUri(BASE_URL)
                     .basePath(Endpoint)
                     .contentType(ContentType.JSON)
@@ -52,11 +55,13 @@ public class UserRequestBuilder {
         return response;
     }
 
+
     public static Response getGroupID(){
 
         String Endpoint = "APIDEV/groups";
 
         Response response = given()
+                    .log().all()
                     .baseUri(BASE_URL)
                     .basePath(Endpoint)
                     .contentType(ContentType.JSON)
@@ -65,8 +70,8 @@ public class UserRequestBuilder {
                 .then()
                     .extract().response();
 
-        ActiveGroupID = response.jsonPath().getString("data[19].id");
-        System.out.println("groupID: " + ActiveGroupID);
+        ActiveGroupID = response.jsonPath().getString("data[20].Id");
+        System.out.println("Retrieved groupID: " + ActiveGroupID);
 
         return response;
     }

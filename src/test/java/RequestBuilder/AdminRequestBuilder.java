@@ -27,13 +27,14 @@ public class AdminRequestBuilder {
 
     public static Response UserApproval(){
 
-        String Endpoint ="APIDEV/admin/users/"+UserRequestBuilder.registeredUserID+"approve";
+        String Endpoint ="APIDEV/admin/users/"+UserRequestBuilder.registeredUserID+"/approve";
 
         Response response = given()
+                    .log().all()
                     .baseUri(BASE_URL)
                     .basePath(Endpoint)
                     .contentType(ContentType.JSON)
-                    .header("Authentication","Bearer "+ AdminToken)
+                    .header("Authorization","Bearer "+ AdminToken)
                 .when()
                     .put()
                 .then()

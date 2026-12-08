@@ -4,12 +4,12 @@ import RequestBuilder.AdminRequestBuilder;
 import RequestBuilder.UserRequestBuilder;
 import com.github.javafaker.Faker;
 import org.testng.Assert;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import static RequestBuilder.AdminRequestBuilder.AdminPassword;
 import static RequestBuilder.AdminRequestBuilder.AdminUsername;
-import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.notNullValue;
+import static org.hamcrest.Matchers.*;
 
 public class UserTests {
 
@@ -21,11 +21,16 @@ public class UserTests {
 
     static Faker faker = new Faker();
 
+    @BeforeClass
     public static void setupData(){
+
+        //Runs first then populates ActiveGroupId this side.
+        UserRequestBuilder.getGroupID();
 
         firstName = faker.name().firstName();
         lastName = faker.name().lastName();
         email = "TheGoat" + faker.internet().emailAddress();
+        password = faker.internet().password(8, 16, true,true,true);
         groupID = UserRequestBuilder.ActiveGroupID;
 
 
@@ -40,8 +45,11 @@ public class UserTests {
                 .assertThat()
                 .statusCode(201)
                 .body("success", equalTo(true))
-                .body("approvalStatus", equalTo("pending"))
-                .body("groupId", notNullValue());
+                .body("message", containsString("pending admin approval"))
+                .body("data.approvalStatus", equalTo("pending"))
+                .body("data.groupName", equalTo("Do Not Use"))
+                .body("data.groupId", notNullValue());
+
 
 
     }
@@ -64,7 +72,10 @@ public class UserTests {
                 .log().all()
                 .assertThat()
                 .statusCode(200)
-                .body("message", equalTo("Success"));
+                .body("success", equalTo(true))
+                .body("message", containsString("approved successfully"))
+                .body("data.approvalStatus", equalTo("approved"));
+
     }
 
 }

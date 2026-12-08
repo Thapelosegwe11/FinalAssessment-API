@@ -11,7 +11,7 @@ public class UserPayload {
         registerUser.put("email", email);
         registerUser.put("password", password);
         registerUser.put("confirmPassword", password);
-        registerUser.put("groupID", groupID);
+        registerUser.put("groupId", groupID);
 
         return registerUser;
     }
