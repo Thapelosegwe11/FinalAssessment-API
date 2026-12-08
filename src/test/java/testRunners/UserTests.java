@@ -78,4 +78,14 @@ public class UserTests {
 
     }
 
+//    public void testUserRoleUpdate(){
+//
+//        AdminRequestBuilder.UserRoleUpdate()
+//                .then()
+//                .log().all()
+//                .assertThat()
+//                .statusCode(200)
+//                .body();
+//    }
+
 }

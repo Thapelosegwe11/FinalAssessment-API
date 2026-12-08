@@ -3,6 +3,7 @@ package RequestBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.checkerframework.checker.units.qual.A;
+import payloadsBuilder.AdminPayload;
 
 import static commons.Routes.BASE_URL;
 import static io.restassured.RestAssured.given;
@@ -30,11 +31,30 @@ public class AdminRequestBuilder {
         String Endpoint ="APIDEV/admin/users/"+UserRequestBuilder.registeredUserID+"/approve";
 
         Response response = given()
-                    .log().all()
                     .baseUri(BASE_URL)
                     .basePath(Endpoint)
                     .contentType(ContentType.JSON)
                     .header("Authorization","Bearer "+ AdminToken)
+                    .log().all()
+                .when()
+                    .put()
+                .then()
+                    .extract().response();
+
+        return response;
+    }
+
+    public static Response UserRoleUpdate(){
+
+        String Endpoint = "APIDEV/admin/users/"+UserRequestBuilder.registeredUserID + "/role";
+
+        Response response = given()
+                    .baseUri(BASE_URL)
+                    .basePath(Endpoint)
+                    .contentType(ContentType.JSON)
+                    .header("Authorization", "Bearer " + AdminToken)
+                    .body(AdminPayload.userRolePayload())
+                    .log().all()
                 .when()
                     .put()
                 .then()
