@@ -70,7 +70,7 @@ public class UserRequestBuilder {
                 .then()
                     .extract().response();
 
-        ActiveGroupID = response.jsonPath().getString("data[20].Id");
+        ActiveGroupID = response.jsonPath().getString("data.find { it.Name == 'Do Not Use'}.Id");
         System.out.println("Retrieved groupID: " + ActiveGroupID);
 
         return response;

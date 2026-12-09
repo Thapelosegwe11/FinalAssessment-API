@@ -104,4 +104,6 @@ public class UserTests {
                 .body("message", equalTo("Login successful"))
                 .body("data.user.role", equalTo("admin"));
     }
+
+
 }
