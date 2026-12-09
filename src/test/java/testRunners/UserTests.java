@@ -6,6 +6,9 @@ import com.github.javafaker.Faker;
 import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
+import utils.DBConnection;
+
+import java.sql.SQLException;
 
 import static RequestBuilder.AdminRequestBuilder.AdminPassword;
 import static RequestBuilder.AdminRequestBuilder.AdminUsername;
@@ -22,7 +25,7 @@ public class UserTests {
     static Faker faker = new Faker();
 
     @BeforeClass
-    public static void setupData(){
+    public static void setupData() throws SQLException {
 
         //Runs first then populates ActiveGroupId this side.
         UserRequestBuilder.getGroupID();
@@ -34,6 +37,8 @@ public class UserTests {
         groupID = UserRequestBuilder.ActiveGroupID;
 
 
+        DBConnection.insertUserDetails(email, password);
+        DBConnection.getUserDetails(email);
     }
 
     @Test
@@ -95,7 +100,8 @@ public class UserTests {
     @Test(dependsOnMethods = "testUserRoleUpdate")
     public void testUserLoginAndAdminRole(){
 
-        UserRequestBuilder.userLoginRequest(email,password)
+//        UserRequestBuilder.userLoginRequest(email,password)
+        UserRequestBuilder.userLoginRequest(DBConnection.emailFromDB,DBConnection.passwordFromDB)
                 .then()
                 .log().all()
                 .assertThat()
